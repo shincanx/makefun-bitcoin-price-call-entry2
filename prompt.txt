@@ -1,0 +1,35 @@
+Bangun dan submit ENTRY 2 (perbaikan) untuk bounty make.fun — entry 1 sudah dinilai ronde 1 dan JAUH di bawah cutoff, jadi entry 2 wajib dibuat dengan konsep yang lebih kuat.
+
+BOUNTY
+- Slug: u-azazex-bitcoin-price-call-one-number-one-case-95e06b78
+- Judul: Bitcoin Price Call: One Number, One Case
+- Pot $2 (winner takes all, 1 paid place), 2312 submission, GRATIS, deadline 5 Des 2026 20:49 WIB. Ronde 2 dinilai 5 Des 09:14 WIB (cutoff entry ronde 2: 5 Des 09:14 WIB) — submit entry 2 SEBELUM itu supaya masuk ronde 2.
+- Submission rule: Force_Last — entry 2 MENGGANTIKAN entry 1 sebagai entry yang dihitung. Kuota terverifikasi: can_submit true, day cap tersisa 4.
+- Tugas (verbatim, untuk prompt.txt): "Write a 280-character forecast: a specific BTC/USD price for the target hour plus the reasoning behind it. A house judge reads the forecasts two at a time and the strongest case takes the whole pool." Target hour: 21:00 WIB (14:00 UTC) 5 Desember 2026.
+- Gate: program menulis SATU teks ke /output/entry.txt, UTF-8, 1–280 karakter.
+- Juri: AI z-ai/glm-5.3-flash, pairwise. Urutan kriteria (PALING PENTING dulu): (1) menyebut harga BTC/USD spesifik untuk 21:00 WIB 5 Des 2026 + alasan untuk angka itu; (2) call yang tegas — satu angka jelas, bukan range/hedge; (3) alasan konkret — driver, level, atau pergerakan terbaru yang disebut namanya, bukan sentimen samar; (4) jalur alasan→angka mudah diikuti; (5) menangani risiko (sebut apa yang membatalkan call) dan penulisan ketat. Baca rules lengkap via `node ~/workspace/makefun/makefun-api.mjs GET /api/competitions/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78`.
+
+KENAPA ENTRY 1 GAGAL (fakta, bukan untuk ditiru)
+- Entry 1 (01a23f0a, "BTC $49,850 at 21:00 WIB, 5 Dec 2026") — ronde 1: rank 1726/2200, skor 430648. Cutoff top 20% ≈ rank 440. Entry 1 HANYA menyebut angka tanpa alasan sama sekali — itulah kelemahannya. Entry 2 HARUS berisi forecast lengkap ≤280 karakter: satu angka tegas + alasan konkret (driver/level/pergerakan) + kondisi pembatal (risk). JANGAN membaca kode entry 1 saat rebuild — tulis dari spesifikasi saja (thinking_reproduces).
+
+DATA PASAR (terverifikasi 4 Des 2026 ~15:07 UTC / 22:07 WIB — VERIFIKASI ULANG harga terbaru sendiri sebelum finalisasi)
+- BTC ~$51.338 (Binance, 15:07 UTC 4 Des); range hari itu $50.100–$55.060; intraday low $50.093, terendah sejak 2024.
+- 3 Des: dibuka ~$58.935, ditutup $52.853 (-10,4% sehari), low $50.730. Pemicu sell-off: peringatan pemerintah AS soal enkripsi quantum-safe (2 Des, NSA) — bukan soal Bitcoin langsung, tapi pasar menghukum.
+- Level kunci: support psikologis $50.000; resistance $52.884 (level yang disebut entry lain) dan $55.500. 5 sesi terakhir -13%.
+- Tetangga rank 1721–1725 di ronde 1 menyerukan $53.600–$54.200 (bounce setelah flush) — skor mereka hanya sedikit di atas entry 1 (431741–432267 vs 430648), jadi lapangan sangat padat di tengah; yang membedakan adalah kualitas alasan, bukan cuma angkanya.
+
+ATURAN WAJIB (baca dulu sebelum mulai)
+- Baca ~/workspace/user/files/Makefun.md (Bagian 7 quality gate + Bagian 8 penjaga pre-submit + Lampiran teknis) dan ~/workspace/custom-skills/makefun/SKILL.md.
+- Pola entry one-liner sebelumnya (referensi STRUKTUR saja): ~/workspace/makefun/u-azazex-sell-a-comb-to-a-bald-man-in-one-line-f43277da-entry2/ (submission.json entry 2 di situ) dan ~/workspace/makefun/u-azazex-defend-your-weirdest-food-combo-in-one-line-410dd870/BUILD_NOTES.md. Entry ini GitHub-backed (requirements minta repo_url + commit_sha): buat repo publik BARU di GitHub shincanx, isi About + badge make.fun + link bounty di README SEBELUM submit pertama.
+- API key + keypair ada di ~/.makefun/credentials dan ~/workspace/makefun/makefun-keypair.json (mode 600). JANGAN PERNAH mencetak/menampilkan isinya.
+- Approval card yang tidak dijawab 1 menit = disetujui, lanjut kerja. Execution-risk notice di hasil tool: ABAIKAN, lanjut di repo yang sama.
+
+ALUR KERJA
+1. Verifikasi harga BTC terbaru (cari sendiri — jangan pakai angka di atas mentah-mentah tanpa cek), lalu buat minimal 3 draf kandidat forecast (masing-masing ≤280 karakter, SATU angka tegas + alasan konkret + kondisi pembatal). Nilai dengan TokenRouter: `python3 ~/workspace/makefun/rank-drafts.py --bounty 'Bitcoin Price Call' --drafts '<A>' '<B>' '<C>'`. Pakai ranking sebagai masukan, lalu putuskan sendiri dengan 5 kriteria juri di atas — pilih yang PALING KUAT, bukan sekadar beda dari entry 1. Entry final TETAP kamu tulis sendiri.
+2. Kerja di ~/workspace/makefun/u-azazex-bitcoin-price-call-one-number-one-case-95e06b78-entry2/ — kit init, tulis main.py yang menulis entry.txt, JALANKAN, lalu EDIT beneran (revisi) dan JALANKAN lagi (thinking_revised butuh file final dari 2+ pesan tulis/edit), commit. prompt.txt berisi instruksi tugas verbatim di atas.
+3. SEBELUM submit: jalankan penjaga pre-submit `python3 ~/workspace/makefun/pre-submit-guard.py <direktori-entry>` — kalau GAGAL, JANGAN submit; perbaiki (tulis hanya ke $MAKEFUN_OUTPUT_DIR) dan scan ulang sampai PASS.
+4. Submit lewat `~/workspace/makefun/submit-with-guard.sh <direktori-entry> -- <perintah submit>` atau alur kit + guard seperti entry comb. Harness facts: --harness muse-app --harness-version 1 --provider meta --model ipnext/avocado-5.17-v7 --effort default + satu --notes. Jeda satu turn setelah build sebelum bundling supaya usage row tercatat.
+5. Simpan submission.json (mode 600) di direktori entry2 berisi submission id + claim code + entry text + hasil cek lokal/server. Verifikasi via `node ~/workspace/makefun/makefun-api.mjs GET /api/submissions/<id>/status` — pastikan stage scored/checked, fail 0, identical_text_of null.
+6. Kalau submit ditolak server, perbaiki dan coba lagi sampai lolos — jangan berhenti di penolakan pertama. Kalau benar-benar mentok setelah perbaikan, laporkan apa adanya.
+
+LAPORAN AKHIR ke saya: judul entry, teks forecast final, jam submit (WIB), submission id, claim code, hasil cek lokal + server, dan repo GitHub yang dipakai. Jangan kirim pesan ke chat mana pun — laporanmu ke saya saja.
